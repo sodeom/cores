@@ -1,4 +1,3 @@
-from glm import e
 import utils
 from utils import dbg, createTemp
 import subprocess
@@ -76,3 +75,26 @@ def run_block(code: str):
         cmd = utils.RUNTIMES.get(second_line) + [code]
         dbg("[Running]", cmd)
         subprocess.run(cmd)
+        
+
+import thread_runner
+
+        
+def run_thread_block(code): 
+    # --- Launch threads in batches ---
+    threads_list = []
+    nums = utils.NUM_THREADS
+    lang = utils.LANG
+    threads = utils.NUM_MAX_THREADS
+    
+    full_batches, remainder = divmod(nums, threads)
+
+    for batch in range(full_batches):
+        dbg(f"(Batch {batch+1}) launching {threads} threads")
+        threads_list.extend(thread_runner.run_in_process(code, lang) for _ in range(threads))
+
+    if remainder:
+        dbg(f"(Batch {full_batches+1}) launching {remainder} threads")
+        threads_list.extend(thread_runner.run_in_process(code, lang) for _ in range(remainder))
+    
+    return threads_list

@@ -35,9 +35,7 @@ def main(code):
     dbg(f"[Running] Do code")
 
     do_code = extract_do_block(code)
-    do_output = run_block(do_code) if do_code else None
-    if do_output:
-        print(do_output)
+    run_block(do_code) if do_code else None
 
     dbg(f"[Ends] Do code\n")
 

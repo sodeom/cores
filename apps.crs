@@ -1,0 +1,19 @@
+max
+py,python
+
+@debug off
+
+do: {
+    print("Do excuted!")
+}
+
+times: (1) {
+    print("Times excuted!")
+    
+}
+
+end: {
+    print("End excuted!")
+}
+
+wait

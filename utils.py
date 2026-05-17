@@ -2,14 +2,19 @@
 import os
 import tempfile
 
-
+NUM_MAX_THREADS = 0
+LANG = 'py'
+NUM_THREADS = 0
 EXEC_CONTEXT = {}
 DATA = ''
 DATA_ARRAY = ()
 WAIT = False
 END_CODE = "\n"
 DEBUG = True
-CODE_FILES = []
+CODE_FILES = [] # temp files to clean after execution
+INCLUDED_FILES = {
+    "": ""
+}
 
 # PUBLIC variables
 PUB_VAR = None

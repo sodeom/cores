@@ -1,47 +1,25 @@
 max
 py,python
 
-debug off
-
-pub_var = {'x': 10, 'y': 20, 'vel_x': 3, 'vel_y': 2, 'width':800, 'height': 600}
-pub_json = {"ball_color": "red", "score": 0}
-pub_array = [1, 2, 3, 4, 5]
-pub_bool = True
-pub_int = 42
-pub_float = 3.14
-pub_str = 'Hello DSL'
+@debug off
+@include "apps.crs"
 
 do: {
-    print("PUB_VAR")
-    print("PUB_JSON")
-    print('PUB_ARRAY')
-    print("PUB_BOOL")
-    print("PUB_INT")
-    print("PUB_FLOAT")
-    print(PUB_STR) # RM-LINE
+    print("Do excuted! On main App.crs")
 }
+
+@do(apps.crs)
 
 times: (1) {
-    print("PUB_VAR")
-    print("PUB_JSON")
-    print('PUB_ARRAY')
-    print("PUB_BOOL")
-    print("PUB_INT")
-    print("PUB_FLOAT")
-    mystr = "Hello, World" # ASSIGN
-    pub_str = mystr + PUB_STR
-    print(PUB_STR)
-    
+    print("Times excuted! On main App.crs")
 }
 
+@times(apps.crs)
+
 end: {
-    print("PUB_VAR")
-    print("PUB_JSON")
-    print('PUB_ARRAY')
-    print("PUB_BOOL")
-    print("PUB_INT")
-    print("PUB_FLOAT")
-    print(PUB_STR) # RM-LINE
+    print("End excuted! On main App.crs")
 }
+
+@end(apps.crs)
 
 wait

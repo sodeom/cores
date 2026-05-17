@@ -136,6 +136,8 @@ def process_code(code: str):
     # Return the final code
     return "\n".join(final_lines)
 
+import include_file
+
 def assign_debug(is_debug: str):
     """Set utils.DEBUG based on input or fallback to utils.DATA_ARRAY."""
     is_debug = (is_debug or "").strip().lower()
@@ -148,9 +150,11 @@ def assign_debug(is_debug: str):
         # fallback: check utils.DATA_ARRAY
         for line in utils.DATA_ARRAY:
             line = line.strip().lower()
-            if line == "debug on":
-                utils.DEBUG = True
-                break
-            elif line == "debug off":
-                utils.DEBUG = False
-                break
+            if line.startswith("@"):
+                # debug stamements
+                if line == "@debug on":
+                    utils.DEBUG = True
+                
+                elif line == "@debug off":
+                    utils.DEBUG = False
+            
